@@ -1,0 +1,43 @@
+# Go build artifacts
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+
+# Binary output
+bin/
+build/
+dist/
+
+# Temporary files
+*.out
+*.tmp
+tmp/
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Environment variables
+.env
+.env.*
+.env.local
+
+# IDE / Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# SQLite databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Vendor (optional)
+vendor/
