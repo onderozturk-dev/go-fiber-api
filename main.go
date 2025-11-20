@@ -16,5 +16,28 @@ func main() {
 		return c.SendString("Hello Todo App")
 	})
 
+	type TodoAdd struct{
+		Title string
+	}
+
+	app.Post("/todos/add", func (c *fiber.Ctx) error  {
+		t := new(TodoAdd)
+
+		if err := c.BodyParser(t); err!=nil{
+			return err 
+		}
+		newTodo := dal.Todo{
+			Title: t.Title,
+		}
+		res:=database.DB.Create(&newTodo)
+
+		if res.Error != nil {
+			return res.Error
+		}
+		return c.JSON(fiber.Map{
+			"messages":"Todo added successfully",
+		})
+			
+	})
 	app.Listen("localhost:8080")
 }
