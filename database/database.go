@@ -15,5 +15,5 @@ func Connect() {
 		fmt.Println("DATABASE CONNECTİON ERROR")
 	}
 	DB = db
-	fmt.Println("CONNECTED TO DATABASE")
+	fmt.Println("CONNECTED TO DATABASE") 
 }
